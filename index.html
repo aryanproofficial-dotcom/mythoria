@@ -1,192 +1,134 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0b1420"><title>MYTHORIA — Rise of the Unknown</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#071511">
+<title>MYTHORIA: Rise of the Unknown</title>
 <style>
-:root{--cyan:#77e7e8;--gold:#e9c47a;--panel:#101e2c;--line:#33495b}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08111a;color:#eef7f5;font-family:Inter,system-ui,Arial,sans-serif;touch-action:none}
-#app{position:relative;width:100%;height:100%;max-width:1200px;margin:auto;background:#0b1720;overflow:hidden}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
-#hud{position:absolute;inset:0;pointer-events:none}
-.topbar{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.panel{background:#0b1720dd;border:1px solid #3b5665;border-radius:13px;padding:9px 12px;box-shadow:0 8px 22px #0005;backdrop-filter:blur(7px)}
-.brand{font-weight:950;letter-spacing:2px;font-size:12px}.brand span{color:var(--cyan)}
-.playerbox{min-width:155px}.small{font-size:9px;letter-spacing:1.2px;color:#9bb5bd}.name{font-size:13px;font-weight:800;margin:3px 0 7px}
-.bars{display:grid;gap:4px}.bar{height:6px;background:#263944;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e36c77,#f4a17b)}.bar.xp i{background:linear-gradient(90deg,#55cbd1,#9ae8d6)}
-.stats{font-size:11px;color:#d6e6e5;text-align:right}
-#quest{position:absolute;top:88px;left:12px;max-width:230px;font-size:11px;line-height:1.45}
-#quest b{display:block;color:var(--gold);font-size:9px;letter-spacing:1.5px;margin-bottom:3px}
-#hint{position:absolute;top:88px;right:12px;font-size:10px;color:#c5d8d5;text-align:right}
-#controls{position:absolute;inset:auto 0 0;height:170px;display:flex;justify-content:space-between;align-items:flex-end;padding:14px 18px 18px;pointer-events:none}
-#stickArea{width:126px;height:126px;position:relative;pointer-events:auto;touch-action:none}
-#stickBase{position:absolute;inset:0;border-radius:50%;background:#0b1b28a8;border:1px solid #7ed5d455;box-shadow:inset 0 0 20px #6ce6dc12}
-#stick{position:absolute;width:52px;height:52px;left:37px;top:37px;border-radius:50%;background:#6bd9d977;border:1px solid #a5fff1;box-shadow:0 0 18px #61e7db55}
-.actions{display:flex;gap:10px;pointer-events:auto;align-items:flex-end}
-.action{width:64px;height:64px;border-radius:50%;border:1px solid #9de6df88;background:#102938dc;color:#eafffa;font-weight:800;font-size:10px;box-shadow:0 0 20px #55d6ce22;touch-action:none}
-.action span{display:block;font-size:20px;margin-bottom:3px}
-#interact{width:55px;height:55px;border-color:#d9bd7e88}
-#menuBtn{pointer-events:auto;position:absolute;right:12px;top:54px;border:1px solid #526c78;border-radius:10px;background:#0b1720dd;color:#e8f5f1;padding:7px 10px;font-size:10px}
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#050c13b8;backdrop-filter:blur(6px);z-index:5}
-.modal{width:min(440px,100%);max-height:92%;overflow:auto;background:linear-gradient(145deg,#182b39,#0b1722);border:1px solid #54717e;border-radius:20px;padding:22px;box-shadow:0 20px 70px #000a}
-h1{font-size:clamp(26px,7vw,40px);line-height:1;margin:0;letter-spacing:2px}h1 span{color:var(--cyan)}
-.subtitle{color:#a9c0c5;font-size:12px;line-height:1.6;margin:10px 0 18px}
-.label{font-size:10px;color:#a9c2c8;letter-spacing:1.4px;font-weight:800;margin:14px 0 8px}
-.options{display:flex;gap:8px;flex-wrap:wrap}
-.choice{flex:1;min-width:80px;border:1px solid #3d5867;background:#0d1c28;color:#eaf5f2;border-radius:11px;padding:10px 7px;font-size:11px}
-.choice.active{border-color:var(--cyan);background:#17353b;box-shadow:0 0 15px #69e2d522}
-.primary{width:100%;border:0;border-radius:12px;background:linear-gradient(100deg,#6fe1d9,#a6edca);color:#092027;font-weight:950;letter-spacing:1px;padding:14px;margin-top:17px}
-.secondary{border:1px solid #526a75;background:#122330;color:#d8e9e6;border-radius:10px;padding:10px 12px;font-size:11px}
-.hidden{display:none!important}
-#toast{position:absolute;bottom:185px;left:50%;transform:translateX(-50%);padding:9px 13px;background:#d9fff4;color:#08201c;border-radius:10px;font-size:11px;font-weight:800;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
-#toast.show{opacity:1}
-@media(min-width:760px){#controls{height:145px;padding:12px 30px 24px}#stickArea{width:105px;height:105px}#stick{left:29px;top:29px}#quest{max-width:270px}#hint{font-size:11px}}
-</style></head>
+:root{--gold:#e7c77b;--cyan:#77e9df;--panel:rgba(7,17,22,.88);--line:rgba(154,224,211,.28)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071511;color:#f3f0e7;font-family:Georgia,serif}
+button,input{font:inherit}button{cursor:pointer;color:#f7f3e8;background:linear-gradient(135deg,#25483e,#142b29);border:1px solid #8eb9a2;border-radius:12px;padding:13px 20px;letter-spacing:.06em;font-weight:bold;box-shadow:0 5px 20px #0007}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.screen{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:22px;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#234c3b 0%,#10271f 45%,#07120f 100%)}
+.screen.active{display:flex}
+.panel{width:min(620px,100%);padding:25px;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 18px 60px #0009;text-align:center}
+.eyebrow{color:var(--cyan);letter-spacing:.28em;font:12px Arial,sans-serif;text-transform:uppercase}
+h1{font-size:clamp(42px,10vw,76px);line-height:.95;margin:14px 0;color:#f1d99b;text-shadow:0 4px 22px #75c6a966;letter-spacing:.07em}
+h2{color:var(--gold);font-size:clamp(25px,6vw,38px);margin:10px 0 16px}
+p{line-height:1.65;color:#d6e0d7;font-size:16px}
+.sub{letter-spacing:.32em;color:#b8cbbf;font:12px Arial,sans-serif}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#081512;color:white;margin:8px 0 16px;outline:none}
+.looks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.look{min-width:105px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#10251f;cursor:pointer}
+.look.selected{border:2px solid var(--gold);background:#294536}
+.avatar{font-size:34px;display:block;margin-bottom:6px}
+.story{font-size:17px;text-align:left;max-width:520px;margin:18px auto}
+#game{position:absolute;inset:0;display:none;background:#0b241b}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;font:12px Arial,sans-serif}
+.hudbox{background:#071712dc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-width:48%;backdrop-filter:blur(6px)}
+.hud strong{color:var(--gold);font-size:14px}.bar{height:7px;background:#342c2b;border-radius:8px;margin-top:6px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#c74f56,#f3a17d);width:100%}
+.quest{position:absolute;top:100px;left:12px;max-width:calc(100% - 24px);background:#071712dc;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:13px Arial,sans-serif;color:#d8e4dc}
+.controls{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.joy{width:126px;height:126px;border:1px solid #9be9db88;border-radius:50%;background:#09211e99;position:relative;pointer-events:auto;touch-action:none}
+.knob{position:absolute;width:48px;height:48px;border-radius:50%;background:#62d8cf88;border:2px solid #b4fff0;left:38px;top:38px}
+.btns{display:flex;gap:10px;pointer-events:auto}.btns button{width:70px;height:70px;border-radius:50%;padding:4px;font:12px Arial,sans-serif;background:#09211eea}
+#toast{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);padding:13px 18px;border:1px solid var(--gold);border-radius:12px;background:#071712ed;color:#f8e5b4;text-align:center;display:none;max-width:85%;font:14px Arial,sans-serif}
+#menuPanel{position:absolute;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px}
+.small{font:12px Arial,sans-serif;color:#9fb9ac}
+@media(min-width:800px){.controls{max-width:900px;margin:auto;left:0;right:0}.quest{top:110px}}
+</style>
+</head>
 <body>
-<div id="app">
-<canvas id="world"></canvas>
-<div id="hud">
- <div class="topbar">
-  <div class="panel"><div class="brand">✦ MYTHORIA <span>·</span></div><div class="small">RISE OF THE UNKNOWN</div></div>
-  <div class="panel playerbox"><div class="small">ADVENTURER · LEVEL 1</div><div class="name" id="heroName">AERIN</div><div class="bars"><div class="bar"><i id="hpbar"></i></div><div class="bar xp"><i id="xpbar" style="width:8%"></i></div></div></div>
-  <div class="panel stats"><div>◈ <span id="coins">0</span> coins</div><div style="margin-top:5px">✦ <span id="rank">F</span> rank</div></div>
+<section id="title" class="screen active">
+ <div class="panel">
+  <div class="eyebrow">An original fantasy role-playing adventure</div>
+  <h1>MYTHORIA</h1><div class="sub">RISE OF THE UNKNOWN</div>
+  <p>Beyond the edge of the known world, a second life is waiting.</p>
+  <div class="actions"><button id="newBtn">NEW JOURNEY</button><button id="continueBtn">CONTINUE JOURNEY</button></div>
+  <p class="small">Your journey is saved on this device.</p>
  </div>
- <div class="panel" id="quest"><b>FIRST STEPS</b>Explore Whispering Woods.<br>Find the old trail marker.</div>
- <div id="hint">WASD / ARROWS to move<br>Explore the forest</div>
- <button id="menuBtn">☰ MENU</button>
- <div id="controls">
-  <div id="stickArea"><div id="stickBase"></div><div id="stick"></div></div>
-  <div class="actions">
-   <button class="action" id="interact"><span>✧</span>INTERACT</button>
-   <button class="action" id="dash"><span>➤</span>DASH</button>
+</section>
+<section id="create" class="screen">
+ <div class="panel">
+  <div class="eyebrow">Your story begins with you</div><h2>Create your adventurer</h2>
+  <label for="heroName">Your character's name</label><input id="heroName" maxlength="18" placeholder="Enter a name" autocomplete="off">
+  <p>Choose your appearance</p>
+  <div class="looks">
+   <div class="look selected" data-look="wanderer"><span class="avatar">🧑🏻‍🦱</span>Wanderer</div>
+   <div class="look" data-look="ranger"><span class="avatar">🧝🏻</span>Ranger</div>
+   <div class="look" data-look="mage"><span class="avatar">🧙🏻</span>Mage</div>
   </div>
+  <div class="actions"><button id="backTitle">BACK</button><button id="storyBtn">CONTINUE</button></div>
  </div>
+</section>
+<section id="intro" class="screen">
+ <div class="panel">
+  <div class="eyebrow">A world beyond your own</div><h2>The world of Mythoria</h2>
+  <div class="story" id="storyText"></div>
+  <div class="actions"><button id="beginBtn">LET'S START THE JOURNEY</button></div>
+  <p class="small">Chapter 1 · The Unknown Adventurer</p>
+ </div>
+</section>
+<div id="game">
+ <canvas id="world"></canvas>
+ <div class="hud">
+  <div class="hudbox"><strong id="hudName">ADVENTURER</strong><br><span id="hudLevel">LEVEL 1 · WANDERER</span><div class="bar"><div class="fill" id="hpFill"></div></div><span class="small" id="hpText">HP 100 / 100</span></div>
+  <div class="hudbox" style="text-align:right"><strong id="coinText">◇ 0 COINS</strong><br><span id="chapterText">CHAPTER 1</span><br><button id="menuBtn" style="pointer-events:auto;padding:7px 12px;margin-top:5px">MENU</button></div>
+ </div>
+ <div class="quest" id="questText">CHAPTER 1 · THE UNKNOWN ADVENTURER<br>Follow the forest path and investigate the strange light.</div>
+ <div class="controls"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><div class="btns"><button id="attackBtn">✦<br>ATTACK</button><button id="dashBtn">➤<br>DASH</button></div></div>
  <div id="toast"></div>
-</div>
-<div class="overlay" id="startOverlay">
- <div class="modal">
-  <div class="small">A NEW FANTASY ADVENTURE</div><h1>MYTHORIA<span>.</span></h1>
-  <div class="subtitle">The seals are fading. Strange creatures stir beyond the city walls. Your story begins in Whispering Woods.</div>
-  <div class="label">CHOOSE YOUR ADVENTURER</div>
-  <div class="options" id="looks">
-   <button class="choice active" data-look="wanderer">✦ Wanderer</button>
-   <button class="choice" data-look="ranger">❖ Ranger</button>
-   <button class="choice" data-look="mage">✧ Mage</button>
-  </div>
-  <div class="label">CHOOSE A NAME</div>
-  <input id="nameInput" maxlength="14" value="Aerin" style="width:100%;padding:12px;border-radius:10px;border:1px solid #3d5867;background:#091721;color:#effaf5;font:inherit">
-  <button class="primary" id="begin">BEGIN ADVENTURE</button>
-  <div class="subtitle" style="margin-bottom:0">Prototype 0.1 · Top-down exploration · Save progress on this device</div>
- </div>
-</div>
-<div class="overlay hidden" id="pauseOverlay">
- <div class="modal">
-  <div class="small">ADVENTURER MENU</div><h1>PAUSED<span>.</span></h1>
-  <div class="subtitle">Your journey is safely paused.</div>
-  <button class="primary" id="resume">RESUME ADVENTURE</button>
-  <button class="secondary" id="changeLook" style="width:100%;margin-top:9px">CHANGE APPEARANCE</button>
-  <button class="secondary" id="reset" style="width:100%;margin-top:9px">RESET SAVE</button>
- </div>
-</div>
+ <div id="menuPanel"><div class="panel"><h2>Journey paused</h2><p>Your progress is saved on this device.</p><div class="actions"><button id="resumeBtn">RESUME</button><button id="saveTitleBtn">SAVE & TITLE</button></div></div></div>
 </div>
 <script>
 (()=>{
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),app=document.getElementById('app');
-const $=id=>document.getElementById(id);
-let vw=0,vh=0,dpr=1,cam={x:0,y:0},keys={},started=false,paused=true;
-const world={w:2200,h:1600};
-const saved=JSON.parse(localStorage.getItem('mythoriaSave')||'null');
-let hero={x:saved?.x||310,y:saved?.y||320,speed:205,look:saved?.look||'wanderer',name:saved?.name||'Aerin',face:0,dash:0};
-let trail={x:1060,y:720};
-const colors={wanderer:{coat:'#47c7c8',hair:'#26384e',trim:'#f0d08b'},ranger:{coat:'#80b77b',hair:'#5a3e32',trim:'#d5e9a6'},mage:{coat:'#9b83dc',hair:'#d7c5ed',trim:'#6fe2e4'}};
-let trees=[],rocks=[],flowers=[],particles=[];
-let stick={active:false,id:null,x:0,y:0,dx:0,dy:0};
-function rng(seed){let t=seed;return()=>{t=(t*1664525+1013904223)>>>0;return t/4294967296}}
-function buildWorld(){let r=rng(4219);trees=[];rocks=[];flowers=[];
- for(let i=0;i<190;i++){let x=50+r()*2100,y=50+r()*1500;if(Math.hypot(x-hero.x,y-hero.y)<130||Math.hypot(x-trail.x,y-trail.y)<90)continue;trees.push({x,y,s:0.7+r()*.7,type:r()})}
- for(let i=0;i<70;i++){rocks.push({x:30+r()*2140,y:30+r()*1540,s:5+r()*12})}
- for(let i=0;i<150;i++)flowers.push({x:r()*2200,y:r()*1600,c:['#e7c979','#d88cae','#9edbcb'][Math.floor(r()*3)]})
+const $=id=>document.getElementById(id), screens=['title','create','intro'];
+let profile={name:'',look:'wanderer',x:0,y:0,hp:100,coins:0,level:1,xp:0,chapter:1,started:false,monsterDefeated:false};
+let player={x:0,y:0,dir:0,attack:0,dash:0}, enemy={x:560,y:300,hp:3,active:false,hit:0}, keys={}, joy={x:0,y:0,active:false}, last=0,toastTimer=0;
+const canvas=$('world'),ctx=canvas.getContext('2d');
+function show(id){screens.forEach(s=>$(s).classList.toggle('active',s===id));$('game').style.display='none'}
+function save(){profile.x=player.x;profile.y=player.y;try{localStorage.setItem('mythoria_save_v2',JSON.stringify(profile))}catch(e){}}
+function load(){try{let v=JSON.parse(localStorage.getItem('mythoria_save_v2'));if(v&&v.name){profile={...profile,...v};player.x=profile.x||0;player.y=profile.y||0;return true}}catch(e){}return false}
+function toast(t){$('toast').textContent=t;$('toast').style.display='block';toastTimer=2.5}
+function startGame(){ $('title').classList.remove('active');$('create').classList.remove('active');$('intro').classList.remove('active');$('game').style.display='block';resize();updateHud();if(!profile.started){player.x=0;player.y=0;enemy.active=false;toast('You awaken in the Whispering Woods…');profile.started=true;save()}else toast('Your journey continues.');requestAnimationFrame(loop)}
+$('newBtn').onclick=()=>{profile={name:'',look:'wanderer',x:0,y:0,hp:100,coins:0,level:1,xp:0,chapter:1,started:false,monsterDefeated:false};player.x=0;player.y=0;$('heroName').value='';show('create')};
+$('continueBtn').onclick=()=>{if(load())startGame();else toast('No saved journey found. Choose New Journey.')};
+$('backTitle').onclick=()=>show('title');
+document.querySelectorAll('.look').forEach(el=>el.onclick=()=>{document.querySelectorAll('.look').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');profile.look=el.dataset.look});
+$('storyBtn').onclick=()=>{let n=$('heroName').value.trim();if(!n){$('heroName').focus();return}profile.name=n;let title=profile.look==='mage'?'a curious mage':profile.look==='ranger'?'a watchful ranger':'a wandering adventurer';$('storyText').innerHTML=`Long ago, the ancient seals protected the lands of Mythoria. Now they are weakening. Strange lights appear in forgotten places, and creatures wander beyond their hidden lairs.<br><br>In this world, guilds guide adventurers, kingdoms guard old secrets, and every choice can shape a different path.<br><br><b>${escapeHtml(n)}</b>, you arrive as ${title} with no great reputation and no known destiny. Yet something mysterious has awakened within you: the Evolution Core.<br><br>This is not the end of a story. It is the beginning of your life in Mythoria.`;show('intro')};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('beginBtn').onclick=()=>startGame();
+$('menuBtn').onclick=()=>$('menuPanel').style.display='flex';
+$('resumeBtn').onclick=()=>$('menuPanel').style.display='none';
+$('saveTitleBtn').onclick=()=>{save();$('menuPanel').style.display='none';$('game').style.display='none';show('title')};
+function resize(){let d=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(innerHeight*d);ctx.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',resize);
+function worldPoint(x,y){return{x:innerWidth/2+x-player.x,y:innerHeight/2+y-player.y}}
+function tree(x,y,s=1){let p=worldPoint(x,y);ctx.fillStyle='#071b16';ctx.fillRect(p.x-5*s,p.y+7*s,10*s,25*s);ctx.fillStyle='#174b35';ctx.beginPath();ctx.arc(p.x,p.y,23*s,0,7);ctx.fill();ctx.fillStyle='#28734c';ctx.beginPath();ctx.arc(p.x-8*s,p.y-5*s,14*s,0,7);ctx.arc(p.x+9*s,p.y-7*s,13*s,0,7);ctx.fill()}
+function draw(){let w=innerWidth,h=innerHeight;ctx.clearRect(0,0,w,h);ctx.fillStyle='#0b2a20';ctx.fillRect(0,0,w,h);
+ for(let i=-7;i<9;i++)for(let j=-7;j<9;j++){let p=worldPoint(i*145,j*125);ctx.fillStyle=((i+j)%2?'#0d3023':'#0c2b21');ctx.fillRect(p.x,p.y,145,125)}
+ // winding trail
+ ctx.lineCap='round';ctx.strokeStyle='#796b48';ctx.lineWidth=118;ctx.beginPath();for(let i=-5;i<=7;i++){let x=i*150,y=Math.sin(i*.7)*115+90;let p=worldPoint(x,y);if(i===-5)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)}ctx.stroke();
+ for(let i=-5;i<8;i++)for(let j=-4;j<5;j++)if((i*3+j*5)%3!==0)tree(i*150+((j%2)*55),j*150+Math.sin(i+j)*35,.75+((i+j+12)%3)*.12);
+ // ancient glow and monster near path
+ let portal=worldPoint(500,270);let pulse=.5+.5*Math.sin(performance.now()/300);ctx.fillStyle=`rgba(95,230,205,${.12+pulse*.12})`;ctx.beginPath();ctx.arc(portal.x,portal.y,40+pulse*8,0,7);ctx.fill();ctx.strokeStyle='#7de8d3';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(portal.x,portal.y,15,30,0,0,7);ctx.stroke();
+ if(enemy.active&&!profile.monsterDefeated){let e=worldPoint(enemy.x,enemy.y);ctx.fillStyle='#274b31';ctx.beginPath();ctx.arc(e.x,e.y+5,19+Math.sin(performance.now()/130)*2,0,7);ctx.fill();ctx.fillStyle='#72a75b';ctx.beginPath();ctx.arc(e.x-7,e.y-3,12,0,7);ctx.arc(e.x+7,e.y-4,12,0,7);ctx.fill();ctx.fillStyle='#f2e5a1';ctx.fillRect(e.x-7,e.y-5,4,4);ctx.fillRect(e.x+5,e.y-5,4,4);ctx.fillStyle='#241b17';ctx.fillRect(e.x-22,e.y-31,44,5);ctx.fillStyle='#e36b63';ctx.fillRect(e.x-22,e.y-31,44*(enemy.hp/3),5)}
+ // player shadow and body
+ ctx.save();ctx.translate(w/2,h/2);ctx.fillStyle='#06120f';ctx.beginPath();ctx.ellipse(0,17,18,7,0,0,7);ctx.fill();ctx.fillStyle=profile.look==='mage'?'#7056a8':profile.look==='ranger'?'#477c50':'#397c83';ctx.fillRect(-13,-3,26,23);ctx.fillStyle='#e9c5ad';ctx.beginPath();ctx.arc(0,-12,13,0,7);ctx.fill();ctx.fillStyle=profile.look==='mage'?'#ddd0e9':'#51382e';ctx.beginPath();ctx.arc(0,-17,13,Math.PI,Math.PI*2);ctx.fill();ctx.strokeStyle='#9df8e9';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(12,3);ctx.lineTo(20,-14);ctx.stroke();if(player.attack>0){ctx.strokeStyle='#c8fff0';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,34,-1.3,1.3);ctx.stroke()}ctx.restore();
 }
-buildWorld();
-function resize(){let b=app.getBoundingClientRect();vw=b.width;vh=b.height;dpr=Math.min(devicePixelRatio||1,1.7);canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
-new ResizeObserver(resize).observe(app);resize();
-function save(){localStorage.setItem('mythoriaSave',JSON.stringify({x:hero.x,y:hero.y,look:hero.look,name:hero.name}))}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1600)}
-function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
-function drawTree(t){let x=t.x-cam.x,y=t.y-cam.y;if(x<-70||x>vw+70||y<-100||y>vh+100)return;
- ctx.fillStyle='#142c25';ctx.fillRect(x-5*t.s,y-2*t.s,10*t.s,27*t.s);
- ellipse(x,y-12*t.s,23*t.s,21*t.s,t.type>.5?'#24533e':'#2b6047');
- ellipse(x-11*t.s,y-22*t.s,16*t.s,15*t.s,'#367653');ellipse(x+12*t.s,y-20*t.s,15*t.s,16*t.s,'#397b55');
- ellipse(x-4*t.s,y-31*t.s,10*t.s,10*t.s,'#4b8b60');
-}
-function drawHero(){
- const x=hero.x-cam.x,y=hero.y-cam.y,c=colors[hero.look];
- ctx.save();ctx.translate(x,y);
- ellipse(0,13,13,6,'#091a16aa');
- // cape
- ctx.fillStyle='#27384a';ctx.beginPath();ctx.moveTo(-9,-2);ctx.lineTo(-13,13);ctx.lineTo(12,13);ctx.lineTo(8,-2);ctx.fill();
- // body / outfit
- ctx.fillStyle=c.coat;ctx.beginPath();ctx.moveTo(-9,-3);ctx.lineTo(-12,11);ctx.lineTo(12,11);ctx.lineTo(9,-3);ctx.closePath();ctx.fill();
- ctx.fillStyle=c.trim;ctx.fillRect(-2,-2,4,12);
- // head and hair
- ellipse(0,-10,8,9,'#e6b99a');ctx.fillStyle=c.hair;ctx.beginPath();ctx.moveTo(-9,-12);ctx.quadraticCurveTo(-8,-25,2,-22);ctx.quadraticCurveTo(12,-21,9,-8);ctx.lineTo(4,-13);ctx.lineTo(-2,-9);ctx.lineTo(-8,-7);ctx.fill();
- // small eyes
- ctx.fillStyle='#243448';ctx.fillRect(-4,-10,2,2);ctx.fillRect(3,-10,2,2);
- // weapon glint
- ctx.strokeStyle=c.trim;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(16,-13);ctx.stroke();
- ctx.restore();
-}
-function drawTrailMarker(){let x=trail.x-cam.x,y=trail.y-cam.y;
- ctx.fillStyle='#344b4b';ctx.fillRect(x-9,y-28,18,37);ctx.fillStyle='#c8b27a';ctx.fillRect(x-15,y-31,30,8);
- ctx.fillStyle='#d7f4df';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('OLD TRAIL',x,y-39);
-}
-function draw(){
- ctx.clearRect(0,0,vw,vh);let g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,'#183b31');g.addColorStop(1,'#102b25');ctx.fillStyle=g;ctx.fillRect(0,0,vw,vh);
- // ground texture
- ctx.save();ctx.translate(-cam.x%100,-cam.y%100);for(let x=-100;x<vw+100;x+=100)for(let y=-100;y<vh+100;y+=100){ctx.strokeStyle='#a1d49a0a';ctx.lineWidth=1;ctx.beginPath();ctx.arc(x+27,y+35,13,0,Math.PI*2);ctx.stroke()}ctx.restore();
- // winding path
- ctx.save();ctx.strokeStyle='#6c6548';ctx.lineWidth=100;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(130-cam.x,280-cam.y);ctx.bezierCurveTo(520-cam.x,390-cam.y,620-cam.x,650-cam.y,trail.x-cam.x,trail.y-cam.y);ctx.bezierCurveTo(1320-cam.x,840-cam.y,1540-cam.x,950-cam.y,2050-cam.x,1200-cam.y);ctx.stroke();
- ctx.strokeStyle='#98845a';ctx.lineWidth=86;ctx.beginPath();ctx.moveTo(130-cam.x,280-cam.y);ctx.bezierCurveTo(520-cam.x,390-cam.y,620-cam.x,650-cam.y,trail.x-cam.x,trail.y-cam.y);ctx.bezierCurveTo(1320-cam.x,840-cam.y,1540-cam.x,950-cam.y,2050-cam.x,1200-cam.y);ctx.stroke();ctx.restore();
- for(let f of flowers){let x=f.x-cam.x,y=f.y-cam.y;if(x>-5&&x<vw+5&&y>-5&&y<vh+5){ctx.fillStyle=f.c;ctx.globalAlpha=.7;ctx.fillRect(x,y,2,2);ctx.globalAlpha=1}}
- for(let r of rocks){let x=r.x-cam.x,y=r.y-cam.y;if(x>-20&&x<vw+20&&y>-20&&y<vh+20){ellipse(x,y,r.s,r.s*.65,'#53645a')}}
- // trees sorted by y for simple depth
- trees.sort((a,b)=>a.y-b.y);for(let t of trees)if(t.y<hero.y)drawTree(t);
- drawTrailMarker();drawHero();
- for(let t of trees)if(t.y>=hero.y)drawTree(t);
- // soft vignette
- let v=ctx.createRadialGradient(vw/2,vh/2,Math.min(vw,vh)*.2,vw/2,vh/2,Math.max(vw,vh)*.75);v.addColorStop(0,'#0000');v.addColorStop(1,'#020a0c55');ctx.fillStyle=v;ctx.fillRect(0,0,vw,vh);
-}
-function update(dt){
- let dx=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0)+stick.dx;
- let dy=(keys.ArrowDown||keys.s||keys.S?1:0)-(keys.ArrowUp||keys.w||keys.W?1:0)+stick.dy;
- let mag=Math.hypot(dx,dy);if(mag>1){dx/=mag;dy/=mag}
- let speed=hero.speed*(hero.dash>0?2.5:1);hero.x+=dx*speed*dt;hero.y+=dy*speed*dt;hero.dash=Math.max(0,hero.dash-dt);
- hero.x=Math.max(30,Math.min(world.w-30,hero.x));hero.y=Math.max(30,Math.min(world.h-30,hero.y));
- cam.x=Math.max(0,Math.min(world.w-vw,hero.x-vw/2));cam.y=Math.max(0,Math.min(world.h-vh,hero.y-vh/2));
- if(Math.hypot(hero.x-trail.x,hero.y-trail.y)<90)$('quest').innerHTML='<b>FIRST STEPS · COMPLETE</b>You found the old trail marker. Your adventure awaits beyond the woods.';
-}
-let last=0,raf;
-function loop(t){if(!started||paused)return;let dt=Math.min((t-last)/1000,.04);last=t;update(dt);draw();raf=requestAnimationFrame(loop)}
-function begin(){hero.name=$('nameInput').value.trim()||'Aerin';$('heroName').textContent=hero.name.toUpperCase();started=true;paused=false;$('startOverlay').classList.add('hidden');save();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);toast('Welcome to Whispering Woods, '+hero.name+'!')}
-$('looks').addEventListener('click',e=>{let b=e.target.closest('[data-look]');if(!b)return;hero.look=b.dataset.look;document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x===b));draw()});
-$('begin').onclick=begin;
-$('menuBtn').onclick=()=>{paused=true;$('pauseOverlay').classList.remove('hidden')};
-$('resume').onclick=()=>{$('pauseOverlay').classList.add('hidden');paused=false;last=performance.now();raf=requestAnimationFrame(loop)};
-$('changeLook').onclick=()=>{$('pauseOverlay').classList.add('hidden');$('startOverlay').classList.remove('hidden');$('nameInput').value=hero.name;started=false;paused=true};
-$('reset').onclick=()=>{localStorage.removeItem('mythoriaSave');location.reload()};
-window.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key==='Escape'&&started&&!paused)$('menuBtn').click()});
-window.addEventListener('keyup',e=>keys[e.key]=false);
-$('dash').addEventListener('pointerdown',e=>{e.preventDefault();hero.dash=.22});
-$('interact').onclick=()=>{if(Math.hypot(hero.x-trail.x,hero.y-trail.y)<120)toast('Trail marker discovered! Chapter 1 begins soon.');else toast('Nothing nearby to interact with.')};
-const area=$('stickArea'),knob=$('stick');
-function stickMove(e){let r=area.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,m=Math.hypot(dx,dy),max=r.width*.34;if(m>max){dx=dx/m*max;dy=dy/m*max}stick.dx=dx/max;stick.dy=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`}
-area.addEventListener('pointerdown',e=>{stick.active=true;stick.id=e.pointerId;area.setPointerCapture(e.pointerId);stickMove(e)});
-area.addEventListener('pointermove',e=>{if(stick.active&&e.pointerId===stick.id)stickMove(e)});
-function release(){stick.active=false;stick.dx=0;stick.dy=0;knob.style.transform='translate(0,0)'}
-area.addEventListener('pointerup',release);area.addEventListener('pointercancel',release);
-window.addEventListener('blur',()=>{keys={};release()});
-if(saved){hero.look=saved.look||'wanderer';hero.name=saved.name||'Aerin';$('heroName').textContent=hero.name.toUpperCase();$('nameInput').value=hero.name;document.querySelectorAll('.choice').forEach(b=>b.classList.toggle('active',b.dataset.look===hero.look))}
-draw();
+function updateHud(){$('hudName').textContent=profile.name.toUpperCase();$('hudLevel').textContent=`LEVEL ${profile.level} · ${profile.look.toUpperCase()}`;$('coinText').textContent=`◇ ${profile.coins} COINS`;$('hpFill').style.width=profile.hp+'%';$('hpText').textContent=`HP ${profile.hp} / 100`;$('questText').innerHTML=profile.monsterDefeated?'CHAPTER 1 · FIRST ENCOUNTER COMPLETE<br>The forest has more secrets. Explore the glowing disturbance.':'CHAPTER 1 · THE UNKNOWN ADVENTURER<br>Follow the forest path and investigate the strange light.'}
+function loop(t){if(!$('game').style.display||$('game').style.display==='none')return;let dt=Math.min((t-last)/1000||0,.04);last=t;let dx=joy.x,dy=joy.y;if(keys.ArrowLeft||keys.a)dx-=1;if(keys.ArrowRight||keys.d)dx+=1;if(keys.ArrowUp||keys.w)dy-=1;if(keys.ArrowDown||keys.s)dy+=1;let len=Math.hypot(dx,dy);if(len>1){dx/=len;dy/=len}let speed=150*(player.dash>0?2.5:1);player.x+=dx*speed*dt;player.y+=dy*speed*dt;player.dash=Math.max(0,player.dash-dt);player.attack=Math.max(0,player.attack-dt);if(!enemy.active&&!profile.monsterDefeated&&Math.hypot(player.x-500,player.y-270)<270){enemy.active=true;toast('A Mossling emerges from the undergrowth!')}if(enemy.active&&!profile.monsterDefeated&&Math.hypot(player.x-enemy.x,player.y-enemy.y)<190){enemy.x+=(player.x-enemy.x)*dt*.35;enemy.y+=(player.y-enemy.y)*dt*.35}if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)$('toast').style.display='none'}draw();requestAnimationFrame(loop)}
+$('attackBtn').onclick=()=>{if(!enemy.active||profile.monsterDefeated){toast('No monster nearby. Explore the forest.');return}if(Math.hypot(player.x-enemy.x,player.y-enemy.y)>100){toast('Move closer to the Mossling.');return}player.attack=.25;enemy.hp--;if(enemy.hp<=0){profile.monsterDefeated=true;profile.xp+=30;profile.coins+=10;profile.level=2;toast('Mossling defeated! +30 XP · +10 coins');updateHud();save()}else toast('You struck the Mossling!')};
+$('dashBtn').onclick=()=>{player.dash=.35};
+let joyEl=$('joy'),knob=$('knob');function joyMove(e){let r=joyEl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy),max=38;if(l>max){dx=dx/l*max;dy=dy/l*max}joy.x=dx/max;joy.y=dy/max;knob.style.left=(38+dx)+'px';knob.style.top=(38+dy)+'px'}
+joyEl.addEventListener('pointerdown',e=>{joy.active=true;joyEl.setPointerCapture(e.pointerId);joyMove(e)});joyEl.addEventListener('pointermove',e=>{if(joy.active)joyMove(e)});function joyEnd(){joy.active=false;joy.x=joy.y=0;knob.style.left='38px';knob.style.top='38px'}joyEl.addEventListener('pointerup',joyEnd);joyEl.addEventListener('pointercancel',joyEnd);
+addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key===' '){player.dash=.35;if($('game').style.display!=='none')$('attackBtn').click()}});
+addEventListener('keyup',e=>keys[e.key]=false);addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+if(load())$('continueBtn').disabled=false;else $('continueBtn').disabled=true;
 })();
 </script>
-</body></html>
+</body>
+</html>
